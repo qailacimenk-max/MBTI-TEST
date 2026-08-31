@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>16TIES — Find Your Personality</title>
+
+  <meta name="description"
+    content="16TIES adalah personality test MBTI untuk membantu kamu mengenal dirimu lebih jauh, hope you like it!.">
+
+  <style>
+    /* =====================================================
+       16TIES
+       GEN Z MBTI PERSONALITY TEST
+       SINGLE FILE WEBSITE
+       ===================================================== */
+
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --bg: #08080d;
+      --bg2: #11111a;
+      --card: rgba(255, 255, 255, 0.065);
+      --card-hover: rgba(255, 255, 255, 0.095);
+
+      --white: #ffffff;
+      --text: #f7f7fb;
+      --muted: #a2a2b0;
+
+      --pink: #fa78ff;
+      --purple: #735cf6;
+      --blue: #4d8dff;
+      --cyan: #40d9ff;
+      --green: #5ee88b;
+      --yellow: #ffd75a;
+
+      --gradient:
+        linear-gradient(135deg,
+          #ff4fcf 0%,
+          #9b5cff 48%,
+          #4d8dff 100%);
+
+      --border: rgba(255, 255, 255, 0.11);
+
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+
+      --shadow:
+        0 25px 80px rgba(0, 0, 0, 0.45);
+    }
+
+
+    /* =====================================================
+       RESET
+       ===================================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%,
+          rgba(255, 79, 207, 0.13),
+          transparent 30%),
+        radial-gradient(circle at 90% 20%,
+          rgba(77, 141, 255, 0.13),
+          transparent 30%),
+        radial-gradient(circle at 50% 100%,
+          rgba(139, 92, 246, 0.13),
+          transparent 35%),
+        var(--bg);
+
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+
+    /* =====================================================
+       BACKGROUND BLOBS
+       ===================================================== */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -2;
+    }
+
+    .blob {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.14;
+    }
+
+    .blob.one {
+      background: var(--pink);
+      left: -150px;
+      top: -120px;
+    }
+
+    .blob.two {
+      background: var(--blue);
+      right: -150px;
+      top: 35%;
+    }
+
+    .blob.three {
+      background: var(--purple);
+      left: 30%;
+      bottom: -200px;
+    }
+
+
+    /* =====================================================
+       NAVBAR
+       ===================================================== */
+
+    .navbar {
+      position: fixed;
+      z-index: 100;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 18px 6%;
+
+      background: rgba(8, 8, 13, 0.7);
+      backdrop-filter: blur(20px);
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .logo-box {
+      width: 36px;
+      height: 36px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 11px;
+
+      background: var(--gradient);
+
+      box-shadow:
+        0 8px 25px rgba(255, 79, 207, 0.25);
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    .logo strong {
+      color: var(--pink);
+    }
+
+    .nav-status {
+      padding: 7px 13px;
+
+      border-radius: 50px;
+
+      color: var(--muted);
+      font-size: 12px;
+
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+
+    /* =====================================================
+       SCREENS
+       ===================================================== */
+
+    .screen {
+      display: none;
+
+      min-height: 100vh;
+
+      padding:
+        120px 20px 70px;
+    }
+
+    .screen.active {
+      display: block;
+
+      animation:
+        fadeIn 0.45s ease;
+    }
+
+    @keyframes fadeIn {
+
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    .container {
+      width: min(1100px, 100%);
+      margin: auto;
+    }
+
+
+    /* =====================================================
+       LANDING PAGE
+       ===================================================== */
+
+    .hero {
+      min-height: 75vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+    }
+
+    .hero-content {
+      width: min(850px, 100%);
+      margin: auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 8px 14px;
+
+      margin-bottom: 25px;
+
+      border-radius: 50px;
+
+      font-size: 12px;
+
+      color: #dddde7;
+
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: var(--green);
+
+      box-shadow:
+        0 0 15px var(--green);
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size:
+        clamp(60px, 12vw, 135px);
+
+      line-height: 0.88;
+
+      letter-spacing: -7px;
+
+      margin-bottom: 28px;
+    }
+
+    .gradient {
+      background: var(--gradient);
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+
+      color: var(--muted);
+
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      margin-top: 35px;
+    }
+
+    .primary-button,
+    .secondary-button {
+
+      border: none;
+      cursor: pointer;
+
+      padding: 15px 23px;
+
+      border-radius: 14px;
+
+      font-weight: 700;
+
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+    }
+
+    .primary-button {
+
+      color: white;
+
+      background: var(--gradient);
+
+      box-shadow:
+        0 12px 35px rgba(139, 92, 246, 0.3);
+    }
+
+    .primary-button:hover {
+
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 18px 45px rgba(139, 92, 246, 0.45);
+    }
+
+    .secondary-button {
+
+      color: white;
+
+      background: rgba(255, 255, 255, 0.05);
+
+      border: 1px solid var(--border);
+    }
+
+    .secondary-button:hover {
+
+      transform: translateY(-3px);
+
+      background:
+        rgba(255, 255, 255, 0.09);
+    }
+
+    .hero-meta {
+
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      gap: 25px;
+
+      margin-top: 35px;
+
+      color: #777784;
+
+      font-size: 12px;
+    }
+
+
+    /* =====================================================
+       FEATURES
+       ===================================================== */
+
+    .section-title {
+      margin-bottom: 25px;
+    }
+
+    .section-title small {
+
+      color: var(--pink);
+
+      font-size: 11px;
+      font-weight: 700;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+
+      margin-top: 7px;
+
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: 34px;
+
+      letter-spacing: -1.5px;
+    }
+
+    .feature-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 15px;
+    }
+
+    .feature-card {
+
+      padding: 25px;
+
+      border-radius: var(--radius-lg);
+
+      border: 1px solid var(--border);
+
+      background: var(--card);
+
+      transition:
+        transform .3s ease,
+        background .3s ease;
+    }
+
+    .feature-card:hover {
+
+      transform:
+        translateY(-6px);
+
+      background:
+        var(--card-hover);
+    }
+
+    .feature-icon {
+
+      width: 46px;
+      height: 46px;
+
+      display: grid;
+      place-items: center;
+
+      margin-bottom: 18px;
+
+      border-radius: 13px;
+
+      background:
+        rgba(255, 255, 255, 0.07);
+
+      font-size: 21px;
+    }
+
+    .feature-card h3 {
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      line-height: 1.65;
+    }
+
+
+    /* =====================================================
+       TEST PAGE
+       ===================================================== */
+
+    .test-container {
+
+      width: min(780px, 100%);
+
+      margin: auto;
+    }
+
+    .progress-header {
+
+      display: flex;
+      justify-content: space-between;
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+      margin-bottom: 11px;
+    }
+
+    .progress-track {
+
+      width: 100%;
+      height: 7px;
+
+      border-radius: 20px;
+
+      overflow: hidden;
+
+      background:
+        rgba(255, 255, 255, 0.08);
+
+      margin-bottom: 30px;
+    }
+
+    .progress-bar {
+
+      height: 100%;
+      width: 0%;
+
+      border-radius: inherit;
+
+      background:
+        var(--gradient);
+
+      transition:
+        width .4s ease;
+    }
+
+    .question-card {
+
+      padding:
+        clamp(25px, 5vw, 48px);
+
+      border-radius: var(--radius-xl);
+
+      border:
+        1px solid var(--border);
+
+      background:
+        linear-gradient(145deg,
+          rgba(255, 255, 255, 0.075),
+          rgba(255, 255, 255, 0.03));
+
+      box-shadow:
+        var(--shadow);
+    }
+
+    .question-label {
+
+      margin-bottom: 18px;
+
+      color: var(--pink);
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+    }
+
+    .question-text {
+
+      margin-bottom: 35px;
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size:
+        clamp(27px, 4vw, 40px);
+
+      line-height: 1.12;
+
+      letter-spacing: -1.5px;
+    }
+
+    .answers {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 10px;
+    }
+
+    .answer {
+
+      display: flex;
+      align-items: center;
+
+      gap: 14px;
+
+      padding: 16px;
+
+      cursor: pointer;
+
+      border-radius: 14px;
+
+      border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+      background:
+        rgba(255, 255, 255, 0.035);
+
+      transition:
+        .2s ease;
+    }
+
+    .answer:hover {
+
+      transform:
+        translateX(3px);
+
+      background:
+        rgba(255, 255, 255, 0.075);
+
+      border-color:
+        rgba(255, 255, 255, 0.18);
+    }
+
+    .answer.selected {
+
+      background:
+        rgba(139, 92, 246, 0.15);
+
+      border-color:
+        var(--purple);
+    }
+
+    .answer-circle {
+
+      width: 23px;
+      height: 23px;
+
+      min-width: 23px;
+
+      border-radius: 50%;
+
+      border:
+        2px solid #555563;
+
+      transition:
+        .2s ease;
+    }
+
+    .answer.selected .answer-circle {
+
+      border-color:
+        var(--purple);
+
+      background:
+        var(--purple);
+
+      box-shadow:
+        inset 0 0 0 5px #1a1425;
+    }
+
+    .answer span {
+
+      color: #dedee7;
+
+      font-size: 14px;
+    }
+
+    .test-buttons {
+
+      display: flex;
+      justify-content: space-between;
+
+      margin-top: 16px;
+
+      gap: 10px;
+    }
+
+    .control-button {
+
+      border: 1px solid var(--border);
+
+      background:
+        rgba(255, 255, 255, 0.04);
+
+      color: white;
+
+      padding: 13px 20px;
+
+      border-radius: 12px;
+
+      cursor: pointer;
+
+      font-weight: 600;
+    }
+
+    .control-button:hover {
+
+      background:
+        rgba(255, 255, 255, 0.09);
+    }
+
+    .control-button.next {
+
+      background:
+        var(--gradient);
+
+      border: none;
+    }
+
+    .control-button:disabled {
+
+      opacity: .3;
+
+      cursor: not-allowed;
+    }
+
+
+    /* =====================================================
+       RESULT
+       ===================================================== */
+
+    .result-container {
+
+      width: min(1000px, 100%);
+
+      margin: auto;
+    }
+
+    .result-heading {
+
+      text-align: center;
+
+      padding:
+        30px 0 50px;
+    }
+
+    .result-heading small {
+
+      color: var(--pink);
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+    }
+
+    .result-type {
+
+      margin:
+        14px 0;
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size:
+        clamp(80px, 15vw, 155px);
+
+      line-height: .85;
+
+      letter-spacing: -9px;
+
+      background:
+        var(--gradient);
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+    }
+
+    .result-name {
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size: 29px;
+
+      margin-bottom: 10px;
+    }
+
+    .result-tagline {
+
+      color: var(--muted);
+
+      font-size: 15px;
+    }
+
+    .result-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        1.35fr .85fr;
+
+      gap: 15px;
+    }
+
+    .result-card {
+
+      padding: 28px;
+
+      border-radius: var(--radius-lg);
+
+      border:
+        1px solid var(--border);
+
+      background:
+        var(--card);
+    }
+
+    .result-card h3 {
+
+      margin-bottom: 15px;
+
+      font-family:
+        "Space Grotesk", sans-serif;
+    }
+
+    .description {
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      line-height: 1.8;
+    }
+
+    .traits {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 22px;
+    }
+
+    .trait-row {
+
+      display: grid;
+
+      grid-template-columns:
+        30px 1fr 30px;
+
+      align-items: center;
+
+      gap: 10px;
+    }
+
+    .trait-letter {
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      color: var(--muted);
+    }
+
+    .trait-letter:first-child {
+
+      color: var(--pink);
+    }
+
+    .trait-letter:last-child {
+
+      color: var(--blue);
+
+      text-align: right;
+    }
+
+    .trait-track {
+
+      height: 8px;
+
+      border-radius: 20px;
+
+      background:
+        rgba(255, 255, 255, 0.08);
+
+      overflow: hidden;
+    }
+
+    .trait-fill {
+
+      height: 100%;
+
+      width: 50%;
+
+      border-radius: inherit;
+
+      background:
+        var(--gradient);
+
+      transition:
+        width 1s ease;
+    }
+
+    .trait-score {
+
+      text-align: center;
+
+      margin-top: 5px;
+
+      color: #777784;
+
+      font-size: 10px;
+    }
+
+    .full-card {
+
+      grid-column:
+        1 / -1;
+    }
+
+    .trait-chips {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(4, 1fr);
+
+      gap: 10px;
+    }
+
+    .trait-chip {
+
+      padding: 18px;
+
+      border-radius: 14px;
+
+      border:
+        1px solid var(--border);
+
+      background:
+        rgba(255, 255, 255, 0.035);
+    }
+
+    .trait-chip strong {
+
+      display: block;
+
+      margin-bottom: 5px;
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size: 24px;
+    }
+
+    .trait-chip span {
+
+      color: var(--muted);
+
+      font-size: 12px;
+    }
+
+
+    /* =====================================================
+       CREATOR BLOG
+       ===================================================== */
+
+    .creator-section {
+
+      margin-top: 70px;
+
+      padding: 40px;
+
+      border-radius:
+        var(--radius-xl);
+
+      border:
+        1px solid var(--border);
+
+      background:
+        linear-gradient(135deg,
+          rgba(255, 79, 207, 0.08),
+          rgba(139, 92, 246, 0.06),
+          rgba(77, 141, 255, 0.08));
+    }
+
+    .creator-label {
+
+      display: inline-block;
+
+      margin-bottom: 15px;
+
+      color: var(--pink);
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+    }
+
+    .creator-section h2 {
+
+      margin-bottom: 20px;
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size: 34px;
+
+      letter-spacing: -1px;
+    }
+
+    .creator-section p {
+
+      color: #b7b7c4;
+
+      font-size: 15px;
+
+      line-height: 1.9;
+
+      margin-bottom: 15px;
+    }
+
+    .creator-highlight {
+
+      display: inline;
+
+      color: white;
+
+      font-weight: 700;
+    }
+
+
+    /* =====================================================
+       RESULT BUTTONS
+       ===================================================== */
+
+    .result-buttons {
+
+      display: flex;
+
+      justify-content: center;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      margin-top: 30px;
+    }
+
+
+    /* =====================================================
+       FOOTER
+       ===================================================== */
+
+    footer {
+
+      padding:
+        50px 20px 20px;
+
+      text-align: center;
+
+      color: #656573;
+
+      font-size: 11px;
+
+      line-height: 1.7;
+    }
+
+
+    /* =====================================================
+       MODAL
+       ===================================================== */
+
+    .modal {
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 500;
+
+      display: none;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+
+      background:
+        rgba(0, 0, 0, .72);
+
+      backdrop-filter:
+        blur(12px);
+    }
+
+    .modal.show {
+
+      display: flex;
+    }
+
+    .modal-box {
+
+      width:
+        min(500px, 100%);
+
+      padding: 30px;
+
+      border-radius: 24px;
+
+      border:
+        1px solid var(--border);
+
+      background:
+        #15151d;
+
+      box-shadow:
+        var(--shadow);
+
+      animation:
+        modalIn .3s ease;
+    }
+
+    @keyframes modalIn {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          scale(.95) translateY(10px);
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          scale(1) translateY(0);
+      }
+
+    }
+
+    .modal-box h3 {
+
+      margin-bottom: 12px;
+
+      font-family:
+        "Space Grotesk", sans-serif;
+
+      font-size: 25px;
+    }
+
+    .modal-box p {
+
+      margin-bottom: 20px;
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      line-height: 1.7;
+    }
+
+    .modal-close {
+
+      width: 100%;
+
+      padding: 13px;
+
+      border: none;
+
+      border-radius: 12px;
+
+      color: white;
+
+      background:
+        var(--gradient);
+
+      font-weight: 700;
+
+      cursor: pointer;
+    }
+
+
+    /* =====================================================
+       MOBILE
+       ===================================================== */
+
+    @media(max-width: 760px) {
+
+      .navbar {
+
+        padding:
+          15px 20px;
+      }
+
+      .nav-status {
+
+        display: none;
+      }
+
+      .screen {
+
+        padding:
+          100px 18px 50px;
+      }
+
+      .hero {
+
+        min-height:
+          65vh;
+      }
+
+      .hero h1 {
+
+        letter-spacing:
+          -4px;
+      }
+
+      .hero p {
+
+        font-size: 15px;
+      }
+
+      .feature-grid {
+
+        grid-template-columns:
+          1fr;
+      }
+
+      .result-grid {
+
+        grid-template-columns:
+          1fr;
+      }
+
+      .full-card {
+
+        grid-column:
+          auto;
+      }
+
+      .trait-chips {
+
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+
+      .creator-section {
+
+        padding: 25px;
+      }
+
+      .creator-section h2 {
+
+        font-size: 28px;
+      }
+
+      .question-card {
+
+        padding: 24px 18px;
+      }
+
+      .question-text {
+
+        font-size: 28px;
+      }
+
+      .test-buttons {
+
+        position: sticky;
+
+        bottom: 12px;
+
+        z-index: 20;
+      }
+
+    }
+
+    @media(max-width: 420px) {
+
+      .hero h1 {
+
+        font-size:
+          58px;
+      }
+
+      .hero-meta {
+
+        gap: 12px;
+
+        flex-direction:
+          column;
+      }
+
+      .trait-chips {
+
+        grid-template-columns:
+          1fr 1fr;
+      }
+
+    }
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       BACKGROUND
+       ===================================================== -->
+
+  <div class="background">
+
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+
+  </div>
+
+
+  <!-- =====================================================
+       NAVBAR
+       ===================================================== -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+
+      <div class="logo-box">
+        ✦
+      </div>
+
+      <span>
+        16<strong>TIES</strong>
+      </span>
+
+    </div>
+
+    <div class="nav-status">
+      MBTI Personality Test
+    </div>
+
+  </nav>
+
+
+  <!-- =====================================================
+       LANDING
+       ===================================================== -->
+
+  <section id="landing" class="screen active">
+
+    <div class="container">
+
+      <div class="hero">
+
+        <div class="hero-content">
+
+          <div class="badge">
+
+            <span class="badge-dot"></span>
+
+            16 personalities · made for Gen Z
+
+          </div>
+
+
+          <h1>
+
+            Know your
+            <br>
+
+            <span class="gradient">
+              vibe.
+            </span>
+
+          </h1>
+
+
+          <p>
+
+           Penasaran yaa? gaskeun cobain xixixi
+
+            <br><br>
+
+            Yuk kenali dirimu lewat
+            <b>30 pertanyaan.</b>
+
+          </p>
+
+
+          <div class="hero-buttons">
+
+            <button class="primary-button" onclick="startTest()">
+
+              Mulai Test ✦
+
+            </button>
+
+
+            <button class="secondary-button" onclick="openAbout()">
+
+              Tentang 16TIES
+
+            </button>
+
+          </div>
+
+
+          <div class="hero-meta">
+
+            <span>✦ 30 pertanyaan</span>
+
+            <span>◷ ±7 menit</span>
+
+            <span>♡ gratis</span>
+
+            <span>🔒 tanpa login</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- FEATURES -->
+
+      <div class="section-title">
+
+        <small>
+          before you start
+        </small>
+
+        <h2>
+          Be honest. Be you.
+        </h2>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            🧠
+          </div>
+
+          <h3>
+            Don't overthink
+          </h3>
+
+          <p>
+            Disini tidak ada jawaban benar atau salah.
+            So, pilih jawaban yang paling menggambarkan
+            dirimu sehari-hari yaa!.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            ⚡
+          </div>
+
+          <h3>
+            Go with your gut
+          </h3>
+
+          <p>
+            Jangan terlalu lama memikirkan jawaban.
+            Pilihan pertama yang terasa paling relate
+            biasanya lebih natural ahay.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            💫
+          </div>
+
+          <h3>
+            Discover your vibe
+          </h3>
+
+          <p>
+            Setelah selesai, kamu akan mendapatkan
+            salah satu dari 16 personality types
+            beserta penjelasan singkatnya iyes.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================================================
+       TEST
+       ===================================================== -->
+
+  <section id="test" class="screen">
+
+    <div class="test-container">
+
+
+      <div class="progress-header">
+
+        <span id="questionCounter">
+          Question 1 of 30
+        </span>
+
+        <span id="progressPercent">
+          3%
+        </span>
+
+      </div>
+
+
+      <div class="progress-track">
+
+        <div id="progressBar" class="progress-bar"></div>
+
+      </div>
+
+
+      <div class="question-card">
+
+        <div id="questionLabel" class="question-label">
+          QUESTION 01
+        </div>
+
+
+        <h2 id="questionText" class="question-text">
+          Loading...
+        </h2>
+
+
+        <div id="answers" class="answers"></div>
+
+      </div>
+
+
+      <div class="test-buttons">
+
+        <button id="prevButton" class="control-button" onclick="previousQuestion()">
+          ← Back
+        </button>
+
+
+        <button id="nextButton" class="control-button next" onclick="nextQuestion()">
+          Next →
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================================================
+       RESULT
+       ===================================================== -->
+
+  <section id="result" class="screen">
+
+    <div class="result-container">
+
+
+      <div class="result-heading">
+
+        <small>
+          your 16TIES personality
+        </small>
+
+
+        <div id="resultType" class="result-type">
+          INFP
+        </div>
+
+
+        <h2 id="resultName" class="result-name">
+          The Mediator
+        </h2>
+
+
+        <p id="resultTagline" class="result-tagline">
+          Imaginative, empathetic, and idealistic.
+        </p>
+
+      </div>
+
+
+
+      <div class="result-grid">
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="result-card">
+
+          <h3>
+            Your vibe ✨
+          </h3>
+
+          <p id="resultDescription" class="description"></p>
+
+        </div>
+
+
+        <!-- TRAITS -->
+
+        <div class="result-card">
+
+          <h3>
+            Your energy
+          </h3>
+
+
+          <div class="traits">
+
+
+            <div>
+
+              <div class="trait-row">
+
+                <span class="trait-letter">
+                  E
+                </span>
+
+                <div class="trait-track">
+
+                  <div id="eiFill" class="trait-fill"></div>
+
+                </div>
+
+                <span class="trait-letter">
+                  I
+                </span>
+
+              </div>
+
+              <div id="eiScore" class="trait-score"></div>
+
+            </div>
+
+
+
+            <div>
+
+              <div class="trait-row">
+
+                <span class="trait-letter">
+                  S
+                </span>
+
+                <div class="trait-track">
+
+                  <div id="snFill" class="trait-fill"></div>
+
+                </div>
+
+                <span class="trait-letter">
+                  N
+                </span>
+
+              </div>
+
+              <div id="snScore" class="trait-score"></div>
+
+            </div>
+
+
+
+            <div>
+
+              <div class="trait-row">
+
+                <span class="trait-letter">
+                  T
+                </span>
+
+                <div class="trait-track">
+
+                  <div id="tfFill" class="trait-fill"></div>
+
+                </div>
+
+                <span class="trait-letter">
+                  F
+                </span>
+
+              </div>
+
+              <div id="tfScore" class="trait-score"></div>
+
+            </div>
+
+
+
+            <div>
+
+              <div class="trait-row">
+
+                <span class="trait-letter">
+                  J
+                </span>
+
+                <div class="trait-track">
+
+                  <div id="jpFill" class="trait-fill"></div>
+
+                </div>
+
+                <span class="trait-letter">
+                  P
+                </span>
+
+              </div>
+
+              <div id="jpScore" class="trait-score"></div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+
+        <!-- SNAPSHOT -->
+
+        <div class="result-card full-card">
+
+          <h3>
+            Personality snapshot
+          </h3>
+
+
+          <div class="trait-chips">
+
+
+            <div class="trait-chip">
+
+              <strong id="chip1">
+                I
+              </strong>
+
+              <span id="chip1Text">
+                Introverted
+              </span>
+
+            </div>
+
+
+            <div class="trait-chip">
+
+              <strong id="chip2">
+                N
+              </strong>
+
+              <span id="chip2Text">
+                Intuitive
+              </span>
+
+            </div>
+
+
+            <div class="trait-chip">
+
+              <strong id="chip3">
+                F
+              </strong>
+
+              <span id="chip3Text">
+                Feeling
+              </span>
+
+            </div>
+
+
+            <div class="trait-chip">
+
+              <strong id="chip4">
+                P
+              </strong>
+
+              <span id="chip4Text">
+                Perceiving
+              </span>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+
+      <!-- =================================================
+           CREATOR BLOG
+           ================================================= -->
+
+      <div class="creator-section">
+
+        <span class="creator-label">
+          about the creator
+        </span>
+
+
+        <h2>
+          Halo! aku Qaila 👋
+        </h2>
+
+
+        <p>
+
+          <span class="creator-highlight">
+            Halo! aku Qaila,
+          </span>
+
+          seorang pelajar
+          <b>SMP NEGERI 8 BANDUNG</b>
+          yang tertarik dengan dunia teknologi,
+          desain website, dan bagaimana teknologi
+          bisa digunakan untuk membuat sesuatu yang
+          seru dan bermanfaat untuk orang lain, hehe.
+
+        </p>
+
+
+        <p>
+
+          Aku awalnya iseng membuat
+          <b>16TIES</b>
+          sebagai sebuah project untuk membantu
+          banyak orang mengenal dirinya sendiri
+          dengan cara yang lebih fun dan tidak terlalu
+          kaku. Menurutku, mengenal kepribadian bukan
+          berarti kita harus memasukkan diri ke dalam
+          satu kotak, tetapi bisa menjadi salah satu
+          cara untuk lebih memahami bagaimana kita
+          berpikir, berinteraksi, dan melihat dunia.
+
+        </p>
+
+
+        <p>
+
+          Website ini dibuat sebagai project belajar
+          dan eksplorasi di bidang
+          <b>HTML, CSS, dan JavaScript.</b>
+          Aku juga ingin membuat pengalaman personality
+          test yang terasa lebih modern, colorful,
+          simple, dan dekat dengan gaya anak muda.
+
+        </p>
+
+
+        <p>
+
+          Jadi, kalau kamu sudah selesai mengerjakan
+          test ini, semoga hasilnya bisa membuat kamu
+          menemukan sesuatu yang baru tentang dirimu.
+          Dan yang paling penting...
+
+          <span class="creator-highlight">
+            don't let four letters define your whole personality.
+            You are more than a type. 💗
+          </span>
+
+        </p>
+
+
+      </div>
+
+
+
+      <!-- RESULT BUTTONS -->
+
+      <div class="result-buttons">
+
+        <button class="primary-button" onclick="restartTest()">
+          ↻ Coba Lagi
+        </button>
+
+
+        <button class="secondary-button" onclick="shareResult()">
+          ↗ Share Hasil
+        </button>
+
+      </div>
+
+
+      <footer>
+
+        <b>16TIES</b>
+        · MBTI-inspired personality test
+
+        <br>
+
+        Dibuat dengan HTML, CSS & JavaScript
+        oleh Qaila.
+
+        <br><br>
+
+        16TIES dibuat untuk tujuan edukasi,
+        hiburan, dan self-discovery.
+        Hasil ini bukan diagnosis psikologis
+        dan bukan tes MBTI® resmi.
+
+      </footer>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================================================
+       ABOUT MODAL
+       ===================================================== -->
+
+  <div id="aboutModal" class="modal" onclick="closeModal(event)">
+
+    <div class="modal-box" onclick="event.stopPropagation()">
+
+      <h3>
+        What is 16TIES? 🧠
+      </h3>
+
+
+      <p>
+
+        16TIES adalah personality test yang
+        terinspirasi dari kerangka MBTI.
+        Kamu akan menjawab 30 pertanyaan yang
+        berkaitan dengan cara kamu mendapatkan
+        energi, menerima informasi, membuat
+        keputusan, dan menjalani kehidupan sehari-hari.
+
+      </p>
+
+
+      <p>
+
+        Tidak ada tipe yang lebih baik dari tipe
+        lainnya. Setiap personality punya
+        kekuatan, kelemahan, dan cara melihat
+        dunia yang berbeda.
+
+      </p>
+
+
+      <button class="modal-close" onclick="closeAbout()">
+        Let's go ✦
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <script>
+
+    /* =====================================================
+       16TIES JAVASCRIPT
+       ===================================================== */
+
+
+    /* =====================================================
+       QUESTIONS — 30
+       ===================================================== */
+
+    const questions = [
+
+      {
+        text:
+          "Aku merasa lebih berenergi ketika berada di tengah banyak orang.",
+        dimension: "EI",
+        positive: "E"
+      },
+
+      {
+        text:
+          "Aku sering membayangkan berbagai kemungkinan tentang masa depan.",
+        dimension: "SN",
+        positive: "N"
+      },
+
+      {
+        text:
+          "Ketika mengambil keputusan, aku biasanya mengutamakan logika.",
+        dimension: "TF",
+        positive: "T"
+      },
+
+      {
+        text:
+          "Aku merasa nyaman jika segala sesuatu sudah direncanakan.",
+        dimension: "JP",
+        positive: "J"
+      },
+
+      {
+        text:
+          "Aku tidak terlalu kesulitan memulai percakapan dengan orang baru.",
+        dimension: "EI",
+        positive: "E"
+      },
+
+      {
+        text:
+          "Aku lebih tertarik pada ide dan konsep daripada fakta yang sangat detail.",
+        dimension: "SN",
+        positive: "N"
+      },
+
+      {
+        text:
+          "Saat berdebat, menurutku argumen yang benar lebih penting daripada menjaga perasaan.",
+        dimension: "TF",
+        positive: "T"
+      },
+
+      {
+        text:
+          "Aku suka membuat to-do list untuk menyelesaikan sesuatu.",
+        dimension: "JP",
+        positive: "J"
+      },
+
+      {
+        text:
+          "Setelah bersosialisasi terlalu lama, aku biasanya membutuhkan waktu sendirian.",
+        dimension: "EI",
+        positive: "I"
+      },
+
+      {
+        text:
+          "Aku sering memperhatikan makna tersembunyi dari sebuah kejadian.",
+        dimension: "SN",
+        positive: "N"
+      },
+
+      {
+        text:
+          "Aku lebih mudah memahami masalah orang lain dengan mencoba merasakan apa yang mereka rasakan.",
+        dimension: "TF",
+        positive: "F"
+      },
+
+      {
+        text:
+          "Aku lebih suka menjalani sesuatu secara spontan daripada mengikuti rencana.",
+        dimension: "JP",
+        positive: "P"
+      },
+
+      {
+        text:
+          "Aku senang menjadi orang yang menghidupkan suasana ketika sedang bersama teman.",
+        dimension: "EI",
+        positive: "E"
+      },
+
+      {
+        text:
+          "Aku lebih percaya pada pengalaman nyata daripada teori.",
+        dimension: "SN",
+        positive: "S"
+      },
+
+      {
+        text:
+          "Sebelum membuat keputusan, aku sering memikirkan bagaimana dampaknya terhadap orang lain.",
+        dimension: "TF",
+        positive: "F"
+      },
+
+      {
+        text:
+          "Aku merasa puas ketika berhasil menyelesaikan sesuatu sesuai jadwal.",
+        dimension: "JP",
+        positive: "J"
+      },
+
+      {
+        text:
+          "Aku sering membutuhkan waktu sendiri untuk recharge.",
+        dimension: "EI",
+        positive: "I"
+      },
+
+      {
+        text:
+          "Aku senang berdiskusi tentang teori, ide, atau kemungkinan yang belum tentu terjadi.",
+        dimension: "SN",
+        positive: "N"
+      },
+
+      {
+        text:
+          "Aku biasanya mempertimbangkan perasaan seseorang sebelum mengatakan sesuatu yang kritis.",
+        dimension: "TF",
+        positive: "F"
+      },
+
+      {
+        text:
+          "Aku suka menyelesaikan tugas jauh sebelum deadline.",
+        dimension: "JP",
+        positive: "J"
+      },
+
+      {
+        text:
+          "Aku merasa lebih nyaman bekerja bersama orang lain daripada sendirian.",
+        dimension: "EI",
+        positive: "E"
+      },
+
+      {
+        text:
+          "Aku cenderung memperhatikan apa yang sedang terjadi sekarang daripada membayangkan terlalu jauh.",
+        dimension: "SN",
+        positive: "S"
+      },
+
+      {
+        text:
+          "Aku lebih suka menjaga hubungan tetap harmonis daripada memenangkan sebuah argumen.",
+        dimension: "TF",
+        positive: "F"
+      },
+
+      {
+        text:
+          "Aku suka mengetahui jadwal dan rencana sebelum pergi ke suatu tempat.",
+        dimension: "JP",
+        positive: "J"
+      },
+
+      {
+        text:
+          "Aku merasa percakapan dengan orang lain sering membuatku mendapatkan energi baru.",
+        dimension: "EI",
+        positive: "E"
+      },
+
+      {
+        text:
+          "Aku sering menemukan pola atau hubungan antara hal-hal yang terlihat tidak berhubungan.",
+        dimension: "SN",
+        positive: "N"
+      },
+
+      {
+        text:
+          "Ketika menyelesaikan masalah, aku lebih fokus pada solusi yang paling masuk akal.",
+        dimension: "TF",
+        positive: "T"
+      },
+
+      {
+        text:
+          "Aku lebih suka memiliki rutinitas yang teratur.",
+        dimension: "JP",
+        positive: "J"
+      },
+
+      {
+        text:
+          "Aku sering berubah pikiran ketika menemukan pilihan baru yang lebih menarik.",
+        dimension: "JP",
+        positive: "P"
+      },
+
+      {
+        text:
+          "Aku merasa lebih nyaman jika memiliki kebebasan untuk melakukan sesuatu dengan caraku sendiri.",
+        dimension: "JP",
+        positive: "P"
+      }
+
+    ];
+
+
+    /* =====================================================
+       PERSONALITY DATA — 16 TYPES
+       ===================================================== */
+
+    const personalities = {
+
+      INTJ: {
+        name: "The Architect",
+        tagline: "Strategic, independent, and always thinking ahead.",
+        description:
+          "Kamu cenderung strategis, mandiri, dan suka memahami bagaimana sesuatu bekerja. Kamu menikmati ide besar, perencanaan, dan menemukan cara paling efektif untuk mencapai tujuan."
+      },
+
+      INTP: {
+        name: "The Thinker",
+        tagline: "Curious, analytical, and endlessly questioning.",
+        description:
+          "Kamu punya rasa ingin tahu yang tinggi dan suka membongkar sebuah masalah sampai menemukan logikanya. Kamu menikmati ide, teori, eksperimen, dan pertanyaan yang tidak memiliki jawaban sederhana."
+      },
+
+      ENTJ: {
+        name: "The Commander",
+        tagline: "Bold, ambitious, and ready to make things happen.",
+        description:
+          "Kamu cenderung tegas, fokus pada tujuan, dan nyaman mengambil keputusan. Kamu suka melihat sesuatu bergerak maju dan biasanya tidak takut mengambil tanggung jawab."
+      },
+
+      ENTP: {
+        name: "The Debater",
+        tagline: "Quick-minded, curious, and full of possibilities.",
+        description:
+          "Kamu suka mengeksplorasi perspektif baru dan memainkan berbagai kemungkinan. Kamu biasanya cepat menemukan alternatif dan menikmati diskusi yang membuat otak bekerja."
+      },
+
+      INFJ: {
+        name: "The Advocate",
+        tagline: "Insightful, idealistic, and quietly determined.",
+        description:
+          "Kamu cenderung introspektif dan memiliki perhatian besar terhadap makna. Kamu bisa sangat peka terhadap orang lain dan biasanya punya nilai atau tujuan yang ingin kamu perjuangkan."
+      },
+
+      INFP: {
+        name: "The Mediator",
+        tagline: "Imaginative, empathetic, and authentic.",
+        description:
+          "Kamu memiliki dunia batin yang kaya dan sangat menghargai autentisitas. Kamu cenderung idealis, kreatif, dan ingin menjalani hidup sesuai dengan nilai yang benar-benar kamu percaya."
+      },
+
+      ENFJ: {
+        name: "The Protagonist",
+        tagline: "Warm, inspiring, and people-oriented.",
+        description:
+          "Kamu cenderung mudah memahami kebutuhan orang lain dan suka membantu mereka berkembang. Kamu bisa menjadi sosok yang menginspirasi dan membawa orang-orang bersama menuju tujuan."
+      },
+
+      ENFP: {
+        name: "The Campaigner",
+        tagline: "Energetic, creative, and endlessly curious.",
+        description:
+          "Kamu penuh ide, energi, dan rasa penasaran. Kamu suka mencoba sesuatu yang baru dan biasanya dapat melihat potensi dalam banyak hal. Kebebasan dan autentisitas sangat penting buatmu."
+      },
+
+      ISTJ: {
+        name: "The Logistician",
+        tagline: "Reliable, practical, and responsible.",
+        description:
+          "Kamu cenderung praktis, bertanggung jawab, dan bisa diandalkan. Kamu menghargai struktur, fakta, dan sesuatu yang terbukti bekerja."
+      },
+
+      ISFJ: {
+        name: "The Defender",
+        tagline: "Caring, loyal, and detail-oriented.",
+        description:
+          "Kamu memperhatikan orang-orang di sekitarmu dan sering menunjukkan kepedulian melalui tindakan nyata. Kamu menghargai hubungan yang stabil dan lingkungan yang nyaman."
+      },
+
+      ESTJ: {
+        name: "The Executive",
+        tagline: "Organized, direct, and action-oriented.",
+        description:
+          "Kamu suka sesuatu yang jelas, terstruktur, dan bisa langsung dikerjakan. Kamu cenderung nyaman mengambil tanggung jawab dan mencari solusi konkret."
+      },
+
+      ESFJ: {
+        name: "The Consul",
+        tagline: "Social, supportive, and community-minded.",
+        description:
+          "Kamu menghargai hubungan dan suka menciptakan suasana yang nyaman. Kamu biasanya cukup peka terhadap kebutuhan orang di sekitarmu."
+      },
+
+      ISTP: {
+        name: "The Virtuoso",
+        tagline: "Independent, practical, and hands-on.",
+        description:
+          "Kamu suka belajar melalui pengalaman langsung dan mencari tahu bagaimana sesuatu bekerja. Kamu menghargai kebebasan dan biasanya cukup tenang menghadapi masalah."
+      },
+
+      ISFP: {
+        name: "The Adventurer",
+        tagline: "Creative, spontaneous, and expressive.",
+        description:
+          "Kamu menghargai kebebasan, pengalaman, dan ekspresi diri. Kamu cenderung menikmati momen sekarang dan memiliki cara unik dalam melihat dunia."
+      },
+
+      ESTP: {
+        name: "The Entrepreneur",
+        tagline: "Bold, spontaneous, and action-first.",
+        description:
+          "Kamu menikmati tantangan dan situasi yang membutuhkan tindakan cepat. Kamu cenderung mudah beradaptasi dan menikmati pengalaman nyata."
+      },
+
+      ESFP: {
+        name: "The Entertainer",
+        tagline: "Fun, expressive, and living in the moment.",
+        description:
+          "Kamu membawa energi yang hidup ke lingkunganmu. Kamu menikmati pengalaman, teman, dan momen yang terjadi sekarang. Kamu biasanya mudah membuat suasana terasa lebih fun."
+      }
+
+    };
+
+
+    /* =====================================================
+       VARIABLES
+       ===================================================== */
+
+    let currentQuestion = 0;
+
+    let answers =
+      new Array(questions.length).fill(null);
+
+
+    /* =====================================================
+       ELEMENTS
+       ===================================================== */
+
+    const landing =
+      document.getElementById("landing");
+
+    const test =
+      document.getElementById("test");
+
+    const result =
+      document.getElementById("result");
+
+    const questionText =
+      document.getElementById("questionText");
+
+    const questionLabel =
+      document.getElementById("questionLabel");
+
+    const answersBox =
+      document.getElementById("answers");
+
+    const progressBar =
+      document.getElementById("progressBar");
+
+    const progressPercent =
+      document.getElementById("progressPercent");
+
+    const questionCounter =
+      document.getElementById("questionCounter");
+
+    const prevButton =
+      document.getElementById("prevButton");
+
+    const nextButton =
+      document.getElementById("nextButton");
+
+
+    /* =====================================================
+       START
+       ===================================================== */
+
+    function startTest() {
+
+      currentQuestion = 0;
+
+      answers =
+        new Array(questions.length).fill(null);
+
+      landing.classList.remove("active");
+
+      result.classList.remove("active");
+
+      test.classList.add("active");
+
+      renderQuestion();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /* =====================================================
+       RENDER QUESTION
+       ===================================================== */
+
+    function renderQuestion() {
+
+      const q =
+        questions[currentQuestion];
+
+      const number =
+        currentQuestion + 1;
+
+      const total =
+        questions.length;
+
+      const progress =
+        Math.round(
+          (number / total) * 100
+        );
+
+
+      questionLabel.textContent =
+        `QUESTION ${String(number).padStart(2, "0")}`;
+
+      questionText.textContent =
+        q.text;
+
+      questionCounter.textContent =
+        `Question ${number} of ${total}`;
+
+      progressPercent.textContent =
+        `${progress}%`;
+
+      progressBar.style.width =
+        `${progress}%`;
+
+
+      answersBox.innerHTML = "";
+
+
+      const options = [
+
+        {
+          value: 1,
+          text: "Sangat tidak setuju"
+        },
+
+        {
+          value: 2,
+          text: "Tidak setuju"
+        },
+
+        {
+          value: 3,
+          text: "Netral / tergantung situasi"
+        },
+
+        {
+          value: 4,
+          text: "Setuju"
+        },
+
+        {
+          value: 5,
+          text: "Sangat setuju"
+        }
+
+      ];
+
+
+      options.forEach(option => {
+
+        const item =
+          document.createElement("div");
+
+        item.className =
+          "answer";
+
+
+        if (
+          answers[currentQuestion] ===
+          option.value
+        ) {
+
+          item.classList.add("selected");
+
+        }
+
+
+        item.innerHTML = `
+
+          <div class="answer-circle"></div>
+
+          <span>
+            ${option.text}
+          </span>
+
+        `;
+
+
+        item.onclick =
+          () => selectAnswer(
+            option.value
+          );
+
+
+        answersBox.appendChild(item);
+
+      });
+
+
+      prevButton.disabled =
+        currentQuestion === 0;
+
+
+      nextButton.textContent =
+
+        currentQuestion ===
+          questions.length - 1
+
+          ? "Lihat Hasil ✦"
+
+          : "Next →";
+
+    }
+
+
+    /* =====================================================
+       SELECT
+       ===================================================== */
+
+    function selectAnswer(value) {
+
+      answers[currentQuestion] =
+        value;
+
+      renderQuestion();
+
+    }
+
+
+    /* =====================================================
+       NEXT
+       ===================================================== */
+
+    function nextQuestion() {
+
+      if (
+        answers[currentQuestion] ===
+        null
+      ) {
+
+        showModal(
+          "Pilih jawaban dulu ✦",
+          "Kamu belum menjawab pertanyaan ini. Pilih jawaban yang paling menggambarkan dirimu sebelum lanjut."
+        );
+
+        return;
+      }
+
+
+      if (
+        currentQuestion <
+        questions.length - 1
+      ) {
+
+        currentQuestion++;
+
+        renderQuestion();
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+      }
+
+      else {
+
+        calculateResult();
+
+      }
+
+    }
+
+
+    /* =====================================================
+       PREVIOUS
+       ===================================================== */
+
+    function previousQuestion() {
+
+      if (
+        currentQuestion > 0
+      ) {
+
+        currentQuestion--;
+
+        renderQuestion();
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+      }
+
+    }
+
+
+    /* =====================================================
+       CALCULATE
+       ===================================================== */
+
+    function calculateResult() {
+
+      const scores = {
+
+        E: 0,
+        I: 0,
+
+        S: 0,
+        N: 0,
+
+        T: 0,
+        F: 0,
+
+        J: 0,
+        P: 0
+
+      };
+
+
+      questions.forEach(
+        (question, index) => {
+
+          const answer =
+            answers[index];
+
+
+          if (
+            answer === null
+          ) return;
+
+
+          /*
+             1 = -2
+             2 = -1
+             3 =  0
+             4 = +1
+             5 = +2
+          */
+
+          const strength =
+            answer - 3;
+
+
+          const positive =
+            question.positive;
+
+
+          const opposite =
+            getOpposite(
+              question.dimension,
+              positive
+            );
+
+
+          if (
+            strength > 0
+          ) {
+
+            scores[positive] +=
+              strength;
+
+          }
+
+          else if (
+            strength < 0
+          ) {
+
+            scores[opposite] +=
+              Math.abs(strength);
+
+          }
+
+        }
+      );
+
+
+      const type =
+
+        (scores.E >= scores.I
+          ? "E"
+          : "I")
+
+        +
+
+        (scores.S >= scores.N
+          ? "S"
+          : "N")
+
+        +
+
+        (scores.T >= scores.F
+          ? "T"
+          : "F")
+
+        +
+
+        (scores.J >= scores.P
+          ? "J"
+          : "P");
+
+
+      displayResult(
+        type,
+        scores
+      );
+
+    }
+
+
+    /* =====================================================
+       OPPOSITE
+       ===================================================== */
+
+    function getOpposite(
+      dimension,
+      trait
+    ) {
+
+      const pairs = {
+
+        EI: ["E", "I"],
+        SN: ["S", "N"],
+        TF: ["T", "F"],
+        JP: ["J", "P"]
+
+      };
+
+
+      const pair =
+        pairs[dimension];
+
+
+      return pair[0] === trait
+        ? pair[1]
+        : pair[0];
+
+    }
+
+
+    /* =====================================================
+       DISPLAY RESULT
+       ===================================================== */
+
+    function displayResult(
+      type,
+      scores
+    ) {
+
+      const data =
+        personalities[type];
+
+
+      test.classList.remove(
+        "active"
+      );
+
+      result.classList.add(
+        "active"
+      );
+
+
+      document.getElementById(
+        "resultType"
+      ).textContent =
+        type;
+
+
+      document.getElementById(
+        "resultName"
+      ).textContent =
+        data.name;
+
+
+      document.getElementById(
+        "resultTagline"
+      ).textContent =
+        data.tagline;
+
+
+      document.getElementById(
+        "resultDescription"
+      ).textContent =
+        data.description;
+
+
+      setTrait(
+        "eiFill",
+        "eiScore",
+        scores.E,
+        scores.I
+      );
+
+
+      setTrait(
+        "snFill",
+        "snScore",
+        scores.S,
+        scores.N
+      );
+
+
+      setTrait(
+        "tfFill",
+        "tfScore",
+        scores.T,
+        scores.F
+      );
+
+
+      setTrait(
+        "jpFill",
+        "jpScore",
+        scores.J,
+        scores.P
+      );
+
+
+      const labels = {
+
+        E: "Extraverted",
+        I: "Introverted",
+
+        S: "Sensing",
+        N: "Intuitive",
+
+        T: "Thinking",
+        F: "Feeling",
+
+        J: "Judging",
+        P: "Perceiving"
+
+      };
+
+
+      const letters = [
+        type[0],
+        type[1],
+        type[2],
+        type[3]
+      ];
+
+
+      for (
+        let i = 0;
+        i < 4;
+        i++
+      ) {
+
+        document.getElementById(
+          `chip${i + 1}`
+        ).textContent =
+          letters[i];
+
+
+        document.getElementById(
+          `chip${i + 1}Text`
+        ).textContent =
+          labels[letters[i]];
+
+      }
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /* =====================================================
+       TRAIT
+       ===================================================== */
+
+    function setTrait(
+      fillId,
+      scoreId,
+      first,
+      second
+    ) {
+
+      const total =
+        first + second;
+
+
+      let percentage = 50;
+
+
+      if (total > 0) {
+
+        percentage =
+          Math.round(
+            (first / total) * 100
+          );
+
+      }
+
+
+      document.getElementById(
+        fillId
+      ).style.width =
+        `${percentage}%`;
+
+
+      document.getElementById(
+        scoreId
+      ).textContent =
+        `${percentage}% vs ${100 - percentage}%`;
+
+    }
+
+
+    /* =====================================================
+       RESTART
+       ===================================================== */
+
+    function restartTest() {
+
+      result.classList.remove(
+        "active"
+      );
+
+      startTest();
+
+    }
+
+
+    /* =====================================================
+       ABOUT
+       ===================================================== */
+
+    function openAbout() {
+
+      document
+        .getElementById("aboutModal")
+        .classList.add("show");
+
+    }
+
+
+    function closeAbout() {
+
+      document
+        .getElementById("aboutModal")
+        .classList.remove("show");
+
+    }
+
+
+    function closeModal(event) {
+
+      if (
+        event.target.id ===
+        "aboutModal"
+      ) {
+
+        closeAbout();
+
+      }
+
+    }
+
+
+    /* =====================================================
+       MODAL MESSAGE
+       ===================================================== */
+
+    function showModal(
+      title,
+      message
+    ) {
+
+      const modal =
+        document.getElementById(
+          "aboutModal"
+        );
+
+
+      const box =
+        modal.querySelector(
+          ".modal-box"
+        );
+
+
+      box.innerHTML = `
+
+        <h3>
+          ${title}
+        </h3>
+
+        <p>
+          ${message}
+        </p>
+
+        <button
+          class="modal-close"
+          onclick="closeAbout()"
+        >
+          Oke, lanjut ✦
+        </button>
+
+      `;
+
+
+      modal.classList.add(
+        "show"
+      );
+
+    }
+
+
+    /* =====================================================
+       SHARE
+       ===================================================== */
+
+    function shareResult() {
+
+      const type =
+        document.getElementById(
+          "resultType"
+        ).textContent;
+
+
+      const name =
+        document.getElementById(
+          "resultName"
+        ).textContent;
+
+
+      const text =
+        `Hasil 16TIES-ku adalah ${type} — ${name}! ✦`;
+
+
+      if (
+        navigator.share
+      ) {
+
+        navigator.share({
+
+          title:
+            "My 16TIES Result",
+
+          text:
+            text,
+
+          url:
+            window.location.href
+
+        }).catch(
+          () => { }
+        );
+
+      }
+
+      else if (
+        navigator.clipboard
+      ) {
+
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+
+            showModal(
+              "Copied! ✨",
+              "Hasil personality kamu sudah disalin. Sekarang kamu bisa paste ke chat, story, atau notes."
+            );
+
+          });
+
+      }
+
+      else {
+
+        showModal(
+          "My 16TIES Result",
+          text
+        );
+
+      }
+
+    }
+
+
+    /* =====================================================
+       KEYBOARD
+       ===================================================== */
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (
+          !test.classList.contains(
+            "active"
+          )
+        ) return;
+
+
+        if (
+          event.key ===
+          "ArrowRight"
+        ) {
+
+          nextQuestion();
+
+        }
+
+
+        if (
+          event.key ===
+          "ArrowLeft"
+        ) {
+
+          previousQuestion();
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+
+</html>
+
+
